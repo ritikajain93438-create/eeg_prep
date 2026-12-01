@@ -35,3 +35,13 @@ Python for-loops check types and process numbers one by one, which is slow. NumP
 
 (c) Why is the raw peak count so much higher than 40, and why does smoothing help?
 The raw signal jumps up and down rapidly because of random noise and the 60 Hz wave, causing extra threshold crossings. Smoothing averages out those jagged spikes so you can clearly see the true 10 Hz wave pattern (which has 40 cycles in 4 seconds).
+##  Real EEG Spectral & Alpha Analysis (eeg_alpha.py) 
+
+### 1. Sampling Rate and Maximum Observable Frequency
+The sampling rate (`sfreq`, measured in Hertz, or samples per second) tells us how frequently the EEG amplifier measures voltage over time. By the Nyquist sampling theorem, the highest frequency you can observe without aliasing is half the sampling rate—the Nyquist frequency . Any frequency component at or above  cannot be uniquely resolved from discrete samples and wraps (aliases) into lower frequencies, distorting the spectrum.
+
+### 2. Line-Noise Peak and Why It Appears
+In the raw Welch PSD (1–80 Hz), a sharp narrowband spike appears at the power-line frequency (around 50 Hz or 60 Hz depending on regional mains supply and recording conditions). This happens because electrical wiring, power supplies, and surrounding equipment induce stray electromagnetic interference into the high-impedance EEG recording circuit and scalp leads. Applying a notch filter at that exact frequency suppresses this narrowband interference while leaving surrounding neural frequencies largely intact.
+
+### 3. Alpha Power (8–13 Hz) with Eyes Closed vs. Eyes Open
+At occipital channel `Oz`, mean alpha power (8–13 Hz) rises from **4.310e-11 V²/Hz** during eyes open (Run 1) to **5.441e-10 V²/Hz** during eyes closed (Run 2), giving an eyes-closed to eyes-open ratio of **12.6241**. Channel `Oz` sits over the visual cortex, where alpha oscillations are strongly linked to resting/idling visual networks: opening the eyes engages visual processing and suppresses alpha power, whereas closing the eyes reduces visual input and allows prominent alpha rhythms to appear.
